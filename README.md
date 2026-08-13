@@ -49,13 +49,13 @@ Combine a compatible objective and operator with `ModelAdapter<Objective, Operat
 
 NanOxiGs was evaluated on the LEGO scene at keep ratios `0.1`, `0.01`, and `0.001` against the [NanoGS reference implementation](https://github.com/saliteta/NanoGS). Both methods produced the same splat count at each ratio. The table reports rendered-image quality; delta is NanOxiGs minus the reference.
 
-| Keep ratio | Output splats | NanOxiGs PSNR | Delta PSNR | NanOxiGs SSIM | Delta SSIM |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| `0.1` | 20,507 | 31.081 dB | -0.009 dB | 0.954357 | -0.000186 |
-| `0.01` | 2,051 | 26.908 dB | +0.080 dB | 0.916788 | +0.000921 |
-| `0.001` | 206 | 23.215 dB | -0.247 dB | 0.870135 | -0.003772 |
+| Keep ratio | Output splats | NanOxiGs time | Reference time | Speedup | NanOxiGs PSNR | Delta PSNR | NanOxiGs SSIM | Delta SSIM |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `0.1` | 20,507 | 1.37 s | 14.78 s | 10.8x | 31.081 dB | -0.009 dB | 0.954357 | -0.000186 |
+| `0.01` | 2,051 | 1.40 s | 16.44 s | 11.8x | 26.908 dB | +0.080 dB | 0.916788 | +0.000921 |
+| `0.001` | 206 | 2.13 s | 37.49 s | 17.6x | 23.215 dB | -0.247 dB | 0.870135 | -0.003772 |
 
-These results show close agreement with the reference on this evaluation, but they are not a guarantee for every scene or renderer configuration.
+NanOxiGs simplified this scene 10.8x to 17.6x faster while remaining close to the reference's rendered-image quality. These results are specific to this evaluation and are not a guarantee for every scene or renderer configuration.
 
 ## CLI
 
